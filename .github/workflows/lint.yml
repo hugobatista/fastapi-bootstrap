@@ -30,15 +30,15 @@ jobs:
           echo "datetime: $(date '+%Y-%m-%d %H:%M:%S')"
 
       - name: Checkout Code
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v6.2.0
+        uses: actions/setup-python@v7
         with:
           python-version-file: pyproject.toml
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v8.1.0
+        uses: astral-sh/setup-uv@v10.4.0
         with:
           enable-cache: true
 

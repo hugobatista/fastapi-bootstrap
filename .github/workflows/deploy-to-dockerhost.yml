@@ -37,7 +37,7 @@ jobs:
         run: echo "Project ${{ steps.project.outputs.name }} will be deployed at /apps/${{ steps.project.outputs.name }}"
 
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       
       - name: Check execution environment
         id: check_env
@@ -61,7 +61,7 @@ jobs:
 
       - name: Tailscale on other environments (like github)
         if: steps.check_env.outputs.is_act != 'true'
-        uses: tailscale/github-action@v3
+        uses: tailscale/github-action@v4
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
