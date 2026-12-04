@@ -4,7 +4,7 @@
 # Pulls the exact uv version specified by UV_VERSION (overridable at build time
 # with --build-arg UV_VERSION=x.y.z). This avoids depending on :latest which
 # could introduce breaking changes or compromised releases.
-ARG UV_VERSION=0.11.18
+ARG UV_VERSION=0.13.7
 FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv-dist
 
 # =============================================================================
