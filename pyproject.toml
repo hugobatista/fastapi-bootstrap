@@ -44,7 +44,7 @@ api-server = "fastapi_bootstrap.api_server:entrypoint"
 
 [tool.uv]
 required-version = ">=0.11.18"
-exclude-newer = "30 days"
+exclude-newer = "5 days"
 
 [dependency-groups]
 lint = [
