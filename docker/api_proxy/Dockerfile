@@ -1,6 +1,6 @@
 # this file is used to build the docker image for the api_proxy
 # it should be built with the context set to the root of the project
-FROM nginx:mainline
+FROM nginx:alpine
 
 # Links Docker image with repository
 LABEL org.opencontainers.image.source=https://go.hugobatista.com/github/fastapi-bootstrap
