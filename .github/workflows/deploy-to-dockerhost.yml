@@ -18,6 +18,7 @@ jobs:
   deploy_to_dockerhost:
     name: deploy_to_dockerhost
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment: production
     concurrency: production
 

@@ -21,11 +21,16 @@ run-name: ${{ github.ref_name }} -> lint (
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   lint:
 
     name: lint
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Echo current date and time
