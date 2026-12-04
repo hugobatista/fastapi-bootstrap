@@ -20,7 +20,6 @@ All inbound requests are limited to cloudflare IPs and forwarded to the api-serv
 Some github actions are also included to lint, test, build, and deploy the project. Deployments are made to a remote server using TailScale, SSH, and Docker.
 - **lint**: Lints the code using black and ruff (through hatch).
 - **test**: Runs the tests using pytest.
-- **lint-super-linter**: Lints the code using super-linter.
 - **create-draft-release**: Creates a draft release.
 - **build-artifacts**: Builds the artifacts for the project.
 - **build-and-publish-to-ghcr**: Builds the Docker images and publishes them to the GitHub Container Registry.
