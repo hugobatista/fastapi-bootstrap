@@ -1,4 +1,4 @@
-FROM otel/opentelemetry-collector-contrib:latest 
+FROM otel/opentelemetry-collector-contrib:latest@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f 
 
 # Links Docker image with repository
 LABEL org.opencontainers.image.source=https://github.com/hugobatista/fastapi-bootstrap

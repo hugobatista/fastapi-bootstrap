@@ -4,13 +4,13 @@
 # Pulls the exact uv version specified by UV_VERSION (overridable at build time
 # with --build-arg UV_VERSION=x.y.z). This avoids depending on :latest which
 # could introduce breaking changes or compromised releases.
-ARG UV_VERSION=0.13.7
+ARG UV_VERSION=0.13.7@sha256:96f40d3904aad8d0bd010539001d36c8e2188b981e1334471a90c4a1d93bb490
 FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv-dist
 
 # =============================================================================
 # Stage 1: Builder — export locked deps + build wheel
 # =============================================================================
-FROM python:3.13-slim AS builder
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS builder
 ENV PIP_ROOT_USER_ACTION=ignore
 
 WORKDIR /app
@@ -37,7 +37,7 @@ RUN uv export --no-dev --no-emit-project -o requirements.txt \
 # =============================================================================
 # Stage 2: Runtime — minimal image with locked deps + app
 # =============================================================================
-FROM python:3.13-slim
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 ENV PIP_ROOT_USER_ACTION=ignore
 
 LABEL org.opencontainers.image.source=https://github.com/hugobatista/fastapi-bootstrap

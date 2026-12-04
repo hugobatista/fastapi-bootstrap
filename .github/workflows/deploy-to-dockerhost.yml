@@ -38,7 +38,7 @@ jobs:
         run: echo "Project ${{ steps.project.outputs.name }} will be deployed at /apps/${{ steps.project.outputs.name }}"
 
       - name: Checkout Code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       
       - name: Check execution environment
         id: check_env
@@ -54,7 +54,7 @@ jobs:
         # original tailscale/github-action@v3 has some problems on ACT so we use 
         # pikachews/tailscale-action
         # see https://github.com/tailscale/github-action/issues/120#issuecomment-2571469160
-        uses: pikachews/tailscale-action@v1
+        uses: pikachews/tailscale-action@83244b4e48caeeb6d6346e50b794a11f7e920fc9 # v1
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
@@ -62,7 +62,7 @@ jobs:
 
       - name: Tailscale on other environments (like github)
         if: steps.check_env.outputs.is_act != 'true'
-        uses: tailscale/github-action@v3
+        uses: tailscale/github-action@6cae46e2d796f265265cfcf628b72a32b4d7cade # v3
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
