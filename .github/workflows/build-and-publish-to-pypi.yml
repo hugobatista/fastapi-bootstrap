@@ -36,7 +36,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
       with:
-        python-version: 3.13
+        python-version-file: .python-version
     
     - name: Update pip and install hatch
       run: |
@@ -47,8 +47,8 @@ jobs:
     - name: Get version
       id: get_version
       run: |
-        export version=$(hatch version)
-        echo "version=$version" >> $GITHUB_OUTPUT
+        version="$(hatch version)"
+        echo "version=${version}" >> "$GITHUB_OUTPUT"
       
     #validates that the version is a valid semver
     - name: Validate version

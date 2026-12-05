@@ -10,6 +10,7 @@ FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv-dist
 # =============================================================================
 # Stage 1: Builder — export locked deps + build wheel
 # =============================================================================
+# Python runtime: keep in sync with .python-version; Renovate updates both.
 FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS builder
 ENV PIP_ROOT_USER_ACTION=ignore
 

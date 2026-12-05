@@ -25,14 +25,14 @@ jobs:
     steps:
       - name: Get current date and time
         id: datetime
-        run: echo "datetime=$(date +'%Y-%m-%dT%H-%M-%SZ')" >> $GITHUB_OUTPUT
+        run: echo "datetime=$(date +'%Y-%m-%dT%H-%M-%SZ')" >> "$GITHUB_OUTPUT"
 
       - name: Display date/time in output (forensics when triaging issues)
-        run: echo ${{ steps.datetime.outputs.datetime }}
+        run: echo "${{ steps.datetime.outputs.datetime }}"
       
       - name: Extract project name
         id: project
-        run: echo "name=$(echo ${{ github.repository }} | cut -d'/' -f2)" >> $GITHUB_OUTPUT
+        run: echo "name=${GITHUB_REPOSITORY#*/}" >> "$GITHUB_OUTPUT"
 
       - name: Display project name
         run: echo "Project ${{ steps.project.outputs.name }} will be deployed at /apps/${{ steps.project.outputs.name }}"
@@ -43,10 +43,10 @@ jobs:
       - name: Check execution environment
         id: check_env
         run: |
-          if [ "$ACT" = "true" ]; then
-            echo "is_act=true" >> $GITHUB_OUTPUT
+          if [ "${ACT:-}" = "true" ]; then
+            echo "is_act=true" >> "$GITHUB_OUTPUT"
           else
-            echo "is_act=false" >> $GITHUB_OUTPUT
+            echo "is_act=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Tailscale on ACT
