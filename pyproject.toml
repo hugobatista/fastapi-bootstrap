@@ -7,7 +7,7 @@ name = "fastapi-bootstrap"
 dynamic = ["version"]
 description = 'fastapi-bootstrap is a sample app that demonstrates how to use FastAPI with Hatch, NGINX, OTEL, and Docker.'
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.15.2"
 license = "GPL-3.0"
 keywords = ["fastapi", "hatch", "nginx", "otel", "docker", "bootstrap"]
 authors = [
