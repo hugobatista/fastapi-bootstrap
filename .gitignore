@@ -1,5 +1,9 @@
 *.pyc
 *.prof
+.coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 test/test_data/output/*
 .vscode/launch.json
 .venv/*
