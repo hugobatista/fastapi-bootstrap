@@ -30,7 +30,9 @@
     "enabled": true,
     "schedule": [
       "at any time"
-    ]
+    ],
+    "prCreation": "immediate",
+    "automerge": true
   },
   "packageRules": [
     {
@@ -116,6 +118,57 @@
       "pinDigests": false
     },
     {
+      "matchDepTypes": [
+        "devDependencies",
+        "dependency-groups"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "dev dependencies",
+      "minimumReleaseAge": "10 days",
+      "internalChecksFilter": "flexible",
+      "prCreation": "immediate",
+      "automerge": true,
+      "platformAutomerge": false
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "pinDigest",
+        "digest"
+      ],
+      "groupName": "GitHub Actions",
+      "automerge": true,
+      "platformAutomerge": false
+    },
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchUpdateTypes": [
+        "digest",
+        "pinDigest"
+      ],
+      "groupName": "Docker images",
+      "automerge": true,
+      "platformAutomerge": false
+    },
+    {
+      "matchUpdateTypes": [
+        "pin",
+        "pinDigest"
+      ],
+      "automerge": true,
+      "platformAutomerge": true
+    },
+    {
       "matchCategories": [
         "security"
       ],
@@ -141,5 +194,7 @@
       "depNameTemplate": "ghcr.io/astral-sh/uv",
       "datasourceTemplate": "docker"
     }
-  ]
+  ],
+  "platformAutomerge": true,
+  "automergeStrategy": "merge-commit"
 }
