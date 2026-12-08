@@ -34,7 +34,7 @@ Some github actions are also included to lint, test, build, and deploy the proje
 Some of the tools and libraries used in this project are:
 - **FastAPI**: A modern, fast (high-performance), web framework for building APIs with Python 3.6+ based on standard Python type hints.
 - **Hatch**: A modern project, package, and virtual env manager for Python.
-- **Python runtime**: pinned in `.python-version`; Renovate updates it together with the Dockerfile, while `requires-python` stays at the 3.12 floor.
+- **Python runtime**: pinned in `.python-version`; Renovate manages runtime updates (see `renovate.json`). The Python floor is defined in `pyproject.toml`.
 - **NGINX**: A web server that can also be used as a reverse proxy, load balancer, etc.
 - **OpenTelemetry**: A set of APIs, libraries, agents, and instrumentation to provide observability.
 - **Tailscale**: A ZeroTier alternative that provides a secure, private network for your servers.
