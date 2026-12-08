@@ -3,5 +3,16 @@
     "github>hugobatista/renovate-orchestrator//presets/base",
     "github>hugobatista/renovate-orchestrator//presets/major-automerge",
     "github>hugobatista/renovate-orchestrator//presets/python"
+  ],
+  "packageRules": [
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "/^(?:docker\\.io\\/library\\/)?(?:api_proxy|api_server|otel_collector)$/"
+      ],
+      "pinDigests": false
+    }
   ]
 }
