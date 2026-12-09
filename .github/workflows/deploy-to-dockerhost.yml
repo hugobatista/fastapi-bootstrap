@@ -49,19 +49,13 @@ jobs:
             echo "is_act=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Tailscale on ACT
-        if: steps.check_env.outputs.is_act == 'true'
-        # original tailscale/github-action@v3 has some problems on ACT so we use 
-        # pikachews/tailscale-action
-        # see https://github.com/tailscale/github-action/issues/120#issuecomment-2571469160
-        uses: pikachews/tailscale-action@83244b4e48caeeb6d6346e50b794a11f7e920fc9 # v1
-        with:
-          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
-          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
-          tags: tag:ci
-
-      - name: Tailscale on other environments (like github)
+      - name: Tailscale
         if: steps.check_env.outputs.is_act != 'true'
+        # Skipped under act, which runs containers with --network host: the
+        # container already uses the host tailscaled and tailnet identity.
+        # Running tailscaled inside the container would need /dev/net/tun
+        # (absent), and userspace networking is a proxy, not a route, so it
+        # would not carry the ssh/rsync traffic anyway.
         uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
