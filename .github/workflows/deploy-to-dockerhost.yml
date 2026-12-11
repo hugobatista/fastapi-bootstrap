@@ -28,14 +28,27 @@ jobs:
         run: echo "datetime=$(date +'%Y-%m-%dT%H-%M-%SZ')" >> "$GITHUB_OUTPUT"
 
       - name: Display date/time in output (forensics when triaging issues)
-        run: echo "${{ steps.datetime.outputs.datetime }}"
+        env:
+          DATETIME: ${{ steps.datetime.outputs.datetime }}
+        run: echo "$DATETIME"
       
       - name: Extract project name
         id: project
         run: echo "name=${GITHUB_REPOSITORY#*/}" >> "$GITHUB_OUTPUT"
 
+      - name: Validate project name
+        env:
+          PROJECT_NAME: ${{ steps.project.outputs.name }}
+        run: |
+          if [[ ! "$PROJECT_NAME" =~ ^[A-Za-z0-9._-]+$ ]]; then
+            echo "Invalid project name: $PROJECT_NAME" >&2
+            exit 1
+          fi
+
       - name: Display project name
-        run: echo "Project ${{ steps.project.outputs.name }} will be deployed at /apps/${{ steps.project.outputs.name }}"
+        env:
+          PROJECT_NAME: ${{ steps.project.outputs.name }}
+        run: echo "Project $PROJECT_NAME will be deployed at /apps/$PROJECT_NAME"
 
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -63,28 +76,34 @@ jobs:
           tags: tag:ci
 
       - name: create dir and stop and remove containers through ssh
+        env:
+          PROJECT_NAME: ${{ steps.project.outputs.name }}
         run: |
           ssh -o "StrictHostKeyChecking no" ${{ secrets.PROD_SSH_USER }}@${{ secrets.PROD_SSH_HOST }} "
-            mkdir -p /apps/${{ steps.project.outputs.name }} &&
-            cd /apps/${{ steps.project.outputs.name }} &&
+            mkdir -p /apps/$PROJECT_NAME &&
+            cd /apps/$PROJECT_NAME &&
             echo 'Stopping and removing containers...' &&
             [ -f docker-compose.prod.yml ] && docker compose --env-file .env.prod down --remove-orphans || exit 0
           "
       
 
       - name: rsync files to docker host through ssh
+        env:
+          PROJECT_NAME: ${{ steps.project.outputs.name }}
         run: |
           # Install rsync if not already installed
           if ! command -v rsync &> /dev/null; then
             DEBIAN_FRONTEND=noninteractive apt-get update -y &&
             DEBIAN_FRONTEND=noninteractive apt-get install rsync -y
           fi &&
-          rsync -avzi -e "ssh -o StrictHostKeyChecking=no" --delete --exclude-from=.deploy/rsync-exclusions ${{ github.workspace }}/ ${{ secrets.PROD_SSH_USER }}@${{ secrets.PROD_SSH_HOST }}:/apps/${{ steps.project.outputs.name }}/ 
+          rsync -avzi -e "ssh -o StrictHostKeyChecking=no" --delete --exclude-from=.deploy/rsync-exclusions "${{ github.workspace }}/" "${{ secrets.PROD_SSH_USER }}@${{ secrets.PROD_SSH_HOST }}:/apps/$PROJECT_NAME/"
           
       - name: add secrets to docker-compose.prod.yml
+        env:
+          PROJECT_NAME: ${{ steps.project.outputs.name }}
         run: |
           ssh -o "StrictHostKeyChecking no" ${{ secrets.PROD_SSH_USER }}@${{ secrets.PROD_SSH_HOST }} "
-            cd /apps/${{ steps.project.outputs.name }} &&
+            cd /apps/$PROJECT_NAME &&
             sed -i -e 's,@@API_SERVER_TURNSTILE_SECRET_KEY@@,${{ secrets.API_SERVER_TURNSTILE_SECRET_KEY}},g' docker-compose.prod.yml &&
             sed -i -e 's,@@OTEL_COLLECTOR_OTEL_EXPORTER_OTLP_ENDPOINT@@,${{ secrets.OTEL_COLLECTOR_OTEL_EXPORTER_OTLP_ENDPOINT}},g' docker-compose.prod.yml &&
             sed -i -e 's,@@OTEL_COLLECTOR_OTEL_EXPORTER_OTLP_API_KEY@@,${{ secrets.OTEL_COLLECTOR_OTEL_EXPORTER_OTLP_API_KEY}},g' docker-compose.prod.yml &&
